@@ -1,0 +1,157 @@
+:root {
+  --sky: #dcecff;
+  --mist: #f5f9ff;
+  --cornflower: #6c9ce8;
+  --envelope: #aecbf5;
+  --ink: #17356b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 40px 16px 60px;
+  font-family: "Nunito", sans-serif;
+  color: var(--ink);
+  background-color: var(--sky);
+  background-image: radial-gradient(#c3dbfb 2px, transparent 2px);
+  background-size: 26px 26px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+h1, h2 {
+  font-family: "Caveat", cursive;
+}
+
+h1 {
+  font-size: clamp(3rem, 12vw, 5rem);
+  line-height: 1;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.envelope {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border: 2px solid var(--cornflower);
+  border-radius: 10px;
+  background: var(--envelope);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 45%;
+  background: #c8dcf9;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.envelope:hover {
+  transform: translateY(-5px) rotate(-1deg);
+}
+
+.envelope:focus-visible, #close:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.envelope svg {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  transform: translateX(-50%);
+}
+
+.envelope span {
+  position: absolute;
+  bottom: 12px;
+  left: 8px;
+  right: 8px;
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+dialog {
+  width: min(92vw, 460px);
+  max-height: 85vh;
+  margin: auto;
+  border: 3px solid var(--cornflower);
+  border-radius: 14px;
+  background: var(--mist);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgba(23, 53, 107, 0.55);
+}
+
+dialog[open] {
+  animation: unfold 0.3s ease-out;
+}
+
+.paper {
+  padding: 28px 22px;
+  text-align: center;
+}
+
+#letter-icon svg {
+  width: 72px;
+  height: 72px;
+}
+
+h2 {
+  font-size: 2rem;
+  margin: 8px 0 16px;
+}
+
+#letter-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+#close {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: var(--ink);
+  color: #fff;
+  font: 700 1rem "Nunito", sans-serif;
+  cursor: pointer;
+}
+
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
